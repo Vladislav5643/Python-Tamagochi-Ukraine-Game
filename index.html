@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi Pro: Барсік</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="game-body" class="day-mode">
+
+    <div id="start-screen" class="overlay">
+        <div class="modal">
+            <h2>Як назвемо друга?</h2>
+            <input type="text" id="name-input" placeholder="Введіть ім'я...">
+            <button id="btn-start">Почати гру</button>
+        </div>
+    </div>
+
+    <div id="shop-screen" class="overlay" style="display: none;">
+        <div class="modal shop-modal">
+            <span class="close-btn" onclick="closeShop()">&times;</span>
+            <h2>Магазин Смаколиків</h2>
+            <div class="shop-items">
+                <div class="shop-item" onclick="buyItem('печиво')">
+                    <span class="item-icon">🍪</span>
+                    <span class="item-name">Печиво</span>
+                    <span class="item-stats">+1 Ситість, +2 Настрій</span>
+                </div>
+                <div class="shop-item" onclick="buyItem('молоко')">
+                    <span class="item-icon">🥛</span>
+                    <span class="item-name">Молоко</span>
+                    <span class="item-stats">+3 Ситість, -1 Настрій</span>
+                </div>
+                <div class="shop-item" onclick="buyItem('іграшка')">
+                    <span class="item-icon">🎾</span>
+                    <span class="item-name">Іграшка</span>
+                    <span class="item-stats">+5 Настрій, -2 Енергія</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="header-info">
+            <h1 id="pet-name">Улюбленець</h1>
+            <div class="header-status">
+                <div id="day-counter">День: 1</div>
+                <div id="time-display">12:00</div>
+            </div>
+        </div>
+        
+        <div id="pet-emotion" class="emotion-display neutral">
+            <div class="dog-body">
+                <div class="ear-l"></div><div class="ear-r"></div>
+                <div class="eye-l"><div class="pupil"></div></div>
+                <div class="eye-r"><div class="pupil"></div></div>
+                <div class="snout"><div class="nose"></div><div class="mouth"></div></div>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">🍖 <progress id="hunger" value="50" max="100"></progress></div>
+            <div class="stat-item">😊 <progress id="mood" value="50" max="100"></progress></div>
+            <div class="stat-item">⚡ <progress id="energy" value="50" max="100"></progress></div>
+        </div>
+
+        <div class="controls">
+            <div class="main-actions">
+                <button id="btn-feed">🍎 Їсти</button>
+                <button id="btn-play">🎾 Грати</button>
+                <button id="btn-sleep">🛏️ Спати</button>
+            </div>
+            <div class="system-actions">
+                <button id="btn-shop">🛒 Магазин</button>
+                <button id="btn-save" class="btn-alt">💾 Зберегти</button>
+                <button id="btn-load" class="btn-alt">📂 Завантажити</button>
+                <button id="btn-restart" style="display: none;">🔄 Рестарт</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html

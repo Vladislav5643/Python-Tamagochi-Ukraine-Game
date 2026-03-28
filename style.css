@@ -1,0 +1,89 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Фони */
+.day-mode { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; }
+.night-mode { background: #2c3e50 !important; color: #ecf0f1; }
+
+.kitchen-bg { background-image: url('http://googleusercontent.com/image_generation_content/0.png') !important; background-size: cover; background-position: center; }
+.bedroom-bg { background-image: url('http://googleusercontent.com/image_generation_content/1.png') !important; background-size: cover; background-position: center; }
+.street-bg { background-image: url('http://googleusercontent.com/image_generation_content/2.png') !important; background-size: cover; background-position: center; }
+
+/* Контейнери */
+.game-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 380px;
+    text-align: center;
+    transition: background 0.5s ease;
+}
+
+.night-mode .game-container { background: rgba(44, 62, 80, 0.9); border: 1px solid #444; }
+
+/* Оверлеї */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); z-index: 100;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.modal { background: white; padding: 30px; border-radius: 20px; text-align: center; width: 320px; }
+.night-mode .modal { background: #34495e; color: white; }
+
+/* Собака (CSS) */
+.emotion-display {
+    width: 160px; height: 160px; margin: 20px auto;
+    background: #f8f9fa; border-radius: 40px; border: 4px solid #ddd;
+    position: relative; overflow: hidden;
+}
+
+.dog-body { width: 100px; height: 100px; background: #e0ac69; border-radius: 50%; position: absolute; top: 35px; left: 30px; transition: 0.3s; }
+.ear-l, .ear-r { width: 30px; height: 45px; background: #c99354; border-radius: 15px; position: absolute; top: -5px; z-index: -1; }
+.ear-l { left: 5px; transform: rotate(-15deg); } .ear-r { right: 5px; transform: rotate(15deg); }
+.eye-l, .eye-r { width: 14px; height: 14px; background: white; border-radius: 50%; position: absolute; top: 35px; }
+.eye-l { left: 25px; } .eye-r { right: 25px; }
+.pupil { width: 7px; height: 7px; background: #333; border-radius: 50%; margin: 3px; }
+.snout { width: 50px; height: 40px; background: #f5eadd; border-radius: 25px; position: absolute; bottom: 5px; left: 25px; }
+.nose { width: 16px; height: 10px; background: #4a3721; border-radius: 8px; margin: 8px auto 0; }
+.mouth { width: 20px; height: 8px; border-bottom: 3px solid #4a3721; border-radius: 10px; margin: 5px auto; }
+
+/* Емоції */
+.happy .ear-l { transform: rotate(-30deg) translateY(-5px); }
+.happy .mouth { height: 12px; }
+.sad .ear-l, .sad .ear-r { transform: rotate(0); top: 5px; }
+.sad .mouth { border-bottom: none; border-top: 3px solid #4a3721; border-radius: 10px 10px 0 0; }
+
+/* Кнопки та прогрес */
+.main-actions, .system-actions { display: flex; gap: 8px; justify-content: center; margin-top: 15px; flex-wrap: wrap; }
+button {
+    padding: 10px 15px; border-radius: 20px; border: none; cursor: pointer;
+    font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.2s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#btn-feed { background: #ffcc80; } #btn-play { background: #f48fb1; } #btn-sleep { background: #90caf9; }
+.btn-alt { background: #b0bec5; font-size: 12px; }
+#btn-restart { background: #ef5350; color: white; width: 100%; }
+
+progress { width: 140px; height: 12px; border-radius: 10px; }
+progress::-webkit-progress-value { border-radius: 10px; transition: 0.5s; }
+#hunger::-webkit-progress-value { background: #ffa726; }
+#mood::-webkit-progress-value { background: #ec407a; }
+#energy::-webkit-progress-value { background: #29b6f6; }
+
+/* Магазин */
+.shop-items { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
+.shop-item { border: 1px solid #ddd; padding: 10px; border-radius: 15px; cursor: pointer; }
+.shop-item:hover { background: #f0f0f0; }
+.night-mode .shop-item:hover { background: #444; }
